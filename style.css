@@ -1,0 +1,198 @@
+/* === STYLE GLOBAL === */
+body {
+  background: #1c1c1c; /* fond sombre industriel */
+  color:#495057;
+  margin: 0;
+  padding: 0;
+}
+
+/* === TITRE === */
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color:#000;
+  font-size: 3rem;
+  letter-spacing: 2px;
+ 
+}
+
+/* === CONTENEUR PRINCIPAL === */
+.container {
+  max-width: 1500px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* === ZONE DE SIMULATION === */
+#simulation-container {
+  border: 5px solid #555;
+  border-radius: 15px;
+  background: #111;
+  box-shadow: inset 0 0 25px rgba(0,0,0,0.8),
+              0 0 25px rgba(0,255,100,0.3);
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 620px;
+
+  /* Animation légère effet machine */
+  animation: pulseGlow 3s infinite alternate;
+}
+
+@keyframes pulseGlow {
+  from { box-shadow: inset 0 0 25px rgba(0,0,0,0.8), 0 0 15px rgba(0,255,100,0.2); }
+  to   { box-shadow: inset 0 0 25px rgba(0,0,0,0.8), 0 0 35px rgba(0,255,100,0.6); }
+}
+
+/* === BOUTONS === */
+.btn {
+  font-weight: bold;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  transition: transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 10px rgba(0,0,0,0.5);
+}
+
+.btn-success {
+  background: linear-gradient(145deg, #28a745, #218838);
+  border: none;
+  color: #fff;
+  text-shadow: 0 0 5px #00ff99;
+}
+
+.btn-danger {
+  background: linear-gradient(145deg, #dc3545, #a71d2a);
+  border: none;
+  color: #fff;
+  text-shadow: 0 0 5px #ff3333;
+}
+
+.btn-warning {
+  background: linear-gradient(145deg, #ffc107, #d39e00);
+  border: none;
+  color: #000;
+  text-shadow: 0 0 5px #ffeb3b;
+}
+
+.btn-secondary {
+  background: linear-gradient(145deg, #6c757d, #495057);
+  border: none;
+  color: #fff;
+  text-shadow: 0 0 5px #cccccc;
+}
+
+/* === COMPTEURS LISIBLES === */
+#finishedCount {
+  font-size: 1.8rem;
+  color: #00cc66; /* Vert plus doux */
+  text-shadow: 0 0 5px rgba(0, 204, 102, 0.6);
+  font-weight: bold;
+}
+
+#rejectedCount {
+  font-size: 1.8rem;
+  color: #cc3333; /* Rouge plus doux */
+  text-shadow: 0 0 5px rgba(204, 51, 51, 0.6);
+  font-weight: bold;
+}
+
+
+/* === SWITCH SAVONS DÉFECTUEUX === */
+.form-check-label {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #ffcc00;
+  text-shadow: 0 0 6px rgba(255, 200, 0, 0.8);
+}
+
+.form-check-input:checked {
+  background-color: #ffcc00;
+  border-color: #ffcc00;
+}
+
+/* === PANNEAU DE CONTRÔLE === */
+.d-flex button, 
+.d-flex .form-check {
+  margin: 0 10px;
+  
+}
+
+/* === SLIDERS === */
+input[type="range"] {
+  width: 100%;
+  accent-color: #00ff99;
+  cursor: pointer;
+}
+
+/* === LABELS DES SLIDERS === */
+.form-label {
+  font-size: 1.1rem;          /* un peu plus grand */
+  font-weight: 600;           /* plus épais */
+  color:black;             /* texte bien lisible sur fond sombre */
+  
+}
+/* === VALEURS (sec, %) === */
+#speedValue, #defectValue {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: black; /* turquoise bien visible */
+  
+}
+
+#defectValue {
+  color: black;   /* rouge pour % défectueux */
+  
+}
+
+
+
+/* === PANNEAU DE CONTRÔLE === */
+#control-panel {
+  position: relative;
+  bottom: -20px;
+}
+
+#simulation-container {
+  position: relative; /* Nécessaire pour placer les compteurs et boutons */
+  min-height: 620px;
+}
+
+/* Compteurs à droite (sans cacher la simulation) */
+#counter-panel {
+  position: absolute;
+  right:-400px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: rgba(0,0,0,0.25); /* plus léger */
+  padding: 10px 15px;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: bold;
+  backdrop-filter: blur(4px); /* flou moderne */
+}
+
+/* Texte plus lisible */
+#counter-panel .text-success {
+  font-size: 1rem;
+  color:#000; 
+  
+}
+
+/* Boutons en bas */
+#control-panel {
+  position: absolute;
+  bottom: 200px;
+  left: 50%;
+  transform: translateX(-50%);
+  
+}
+
